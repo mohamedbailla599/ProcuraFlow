@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Truck,
   Receipt,
+  LayoutDashboard,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useApp } from '../../context/AppContext';
@@ -26,6 +27,13 @@ interface ModuleMetadata {
 }
 
 const MODULE_META: Record<string, ModuleMetadata> = {
+  '/dashboard': {
+    title: 'Tableau de Bord',
+    subtitle: 'Vue d’ensemble & Décisionnel',
+    owner: 'Direction Achats & Finances',
+    port: 'Multi-services (8081-8084)',
+    icon: LayoutDashboard,
+  },
   '/fournisseurs': {
     title: 'Fournisseurs',
     subtitle: 'Référentiel & Éligibilité',
@@ -71,8 +79,16 @@ export const Topbar: React.FC = () => {
   const [isFacturesHealthy, setIsFacturesHealthy] = useState<boolean | null>(null);
 
   const isFacturesRoute = location.pathname.startsWith('/factures');
-  const currentMeta = MODULE_META[location.pathname] || MODULE_META['/fournisseurs'];
+  const activeModuleKey =
+    Object.keys(MODULE_META).find(
+      (key) => location.pathname === key || location.pathname.startsWith(`${key}/`)
+    ) || '/fournisseurs';
+  const currentMeta = MODULE_META[activeModuleKey];
   const Icon = currentMeta.icon;
+
+  // Libellés dynamiques selon le service actif
+  const serviceName = currentMeta.title;
+  const servicePort = currentMeta.port;
 
   useEffect(() => {
     if (isFacturesRoute) {
@@ -153,7 +169,6 @@ export const Topbar: React.FC = () => {
                 }`}
               />
             </span>
-
             <span className="flex-1 flex justify-center items-center pointer-events-none">
               <Moon
                 className={`w-3.5 h-3.5 transition-all duration-300 ${
@@ -161,7 +176,6 @@ export const Topbar: React.FC = () => {
                 }`}
               />
             </span>
-
             <span
               className={`absolute top-1 left-1 w-6 h-6 rounded-full bg-white dark:bg-slate-900 shadow-md border border-slate-200/90 dark:border-slate-700 flex items-center justify-center transform transition-transform duration-300 ease-out group-hover:scale-105 active:scale-95 pointer-events-none ${
                 isDarkMode ? 'translate-x-8' : 'translate-x-0'
@@ -181,7 +195,7 @@ export const Topbar: React.FC = () => {
               type="button"
               onClick={handleHealthCheckClick}
               title="Tester la connexion au microservice Factures (:8084)"
-              className={`inline-flex items-center space-x-2 h-8 px-2.5 text-xs font-medium rounded-lg border transition-all duration-150 active:scale-[0.97] ${
+              className={`inline-flex items-center space-x-2 h-8 px-2.5 text-xs font-medium rounded-lg border transition-all duration-150 active:scale-[0.97] cursor-pointer ${
                 isFacturesHealthy
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/80 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40'
                   : isFacturesHealthy === false
@@ -214,9 +228,9 @@ export const Topbar: React.FC = () => {
           ) : (
             <button
               type="button"
-              onClick={checkBackendHealth}
-              title="Tester la connexion au serveur Spring Boot Fournisseurs (:8081)"
-              className={`inline-flex items-center space-x-2 h-8 px-2.5 text-xs font-medium rounded-lg border transition-all duration-150 active:scale-[0.97] ${
+              onClick={handleHealthCheckClick}
+              title={`Tester la connexion au serveur Spring Boot ${serviceName} (${servicePort})`}
+              className={`inline-flex items-center space-x-2 h-8 px-2.5 text-xs font-medium rounded-lg border transition-all duration-150 active:scale-[0.97] cursor-pointer ${
                 demoMode
                   ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/80 hover:bg-amber-100/70 dark:hover:bg-amber-900/40'
                   : isBackendHealthy
@@ -229,7 +243,7 @@ export const Topbar: React.FC = () => {
               {demoMode ? (
                 <>
                   <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span className="hidden sm:inline">Démo Fournisseurs</span>
+                  <span className="hidden sm:inline">Démo {serviceName}</span>
                 </>
               ) : isBackendHealthy ? (
                 <>
@@ -237,13 +251,13 @@ export const Topbar: React.FC = () => {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                   </span>
-                  <span className="hidden sm:inline">API Fournisseurs connectée</span>
-                  <span className="sm:hidden text-[11px]">Fournisseurs OK</span>
+                  <span className="hidden sm:inline">API {serviceName} connectée</span>
+                  <span className="sm:hidden text-[11px]">{serviceName} OK</span>
                 </>
               ) : isBackendHealthy === false ? (
                 <>
                   <WifiOff className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                  <span className="hidden sm:inline">Fournisseurs déconnecté</span>
+                  <span className="hidden sm:inline">{serviceName} déconnecté</span>
                   <span className="sm:hidden text-[11px]">Hors-ligne</span>
                 </>
               ) : (
@@ -255,19 +269,19 @@ export const Topbar: React.FC = () => {
             </button>
           )}
 
-          {/* Demo Mode Toggle (pour Fournisseurs) */}
+          {/* Demo Mode Toggle (pour Fournisseurs/Commandes/Réceptions) */}
           {!isFacturesRoute && (
             <button
               type="button"
               onClick={toggleDemoMode}
-              title={demoMode ? 'Désactiver le mode démo Fournisseurs' : 'Activer le mode démo Fournisseurs'}
-              className={`h-8 px-2.5 sm:px-3 text-xs font-semibold rounded-lg border transition-all duration-150 active:scale-[0.97] ${
+              title={demoMode ? `Désactiver le mode démo ${serviceName}` : `Activer le mode démo ${serviceName}`}
+              className={`h-8 px-2.5 sm:px-3 text-xs font-semibold rounded-lg border transition-all duration-150 active:scale-[0.97] cursor-pointer ${
                 demoMode
                   ? 'bg-teal-600 text-white border-teal-600 hover:bg-teal-700 shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600'
               }`}
             >
-              {demoMode ? 'Mode Réel' : 'Démo Fournisseurs'}
+              {demoMode ? 'Mode Réel' : `Démo ${serviceName}`}
             </button>
           )}
         </div>

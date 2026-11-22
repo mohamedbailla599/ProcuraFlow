@@ -384,11 +384,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       className="bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs mb-5 transition-colors duration-200"
     >
       {/* Main Toolbar Row */}
-      <div className="p-3 sm:px-4 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+      <div className="p-3 sm:px-4 sm:py-3 flex flex-wrap xl:flex-nowrap items-center justify-between gap-2.5">
         {/* Left Cluster: Search + Status Segmented + Sort + Location */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 2xl:gap-2 flex-1 min-w-0">
-          {/* 1. Primary Search Input (full-width on narrow phones, fluid up to 220px at xl / 320px at 2xl) */}
-          <div className="group relative basis-full sm:basis-auto sm:flex-1 sm:min-w-[150px] sm:max-w-[220px] 2xl:max-w-xs">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 flex-1 min-w-0">
+          {/* 1. Primary Search Input (full-width on narrow phones, fluid up to 200px at lg / 260px at 2xl) */}
+          <div className="group relative basis-full sm:basis-auto sm:flex-1 sm:min-w-[130px] sm:max-w-[200px] 2xl:max-w-xs">
             <Search
               aria-hidden="true"
               className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400 group-focus-within:text-teal-600 dark:group-focus-within:text-teal-400 transition-colors pointer-events-none"
@@ -504,7 +504,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 role="menu"
                 aria-label="Options de tri"
                 onKeyDown={handleMenuKeyDown}
-                className="absolute left-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200/90 dark:border-slate-700/90 py-1.5 z-50"
+                className="absolute left-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-750 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
                 <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
@@ -537,10 +537,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                           onSortChange(opt.value);
                           setOpenMenu(null);
                         }}
-                        className={`w-full px-3.5 py-2 text-xs flex items-center justify-between text-left transition-colors cursor-pointer ${
+                        className={`w-full px-3 py-2 text-xs rounded-xl flex items-center justify-between text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-teal-50/80 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 font-semibold'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 font-medium'
+                            ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 font-semibold border border-teal-200/60 dark:border-teal-800/60 shadow-2xs'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 font-medium'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -607,7 +607,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 role="menu"
                 aria-label="Filtrer par localisation"
                 onKeyDown={handleMenuKeyDown}
-                className="absolute left-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200/90 dark:border-slate-700/90 py-1.5 z-50"
+                className="absolute left-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-750 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
                 <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">
@@ -635,12 +635,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       onChange={(e) => setCitySearch(e.target.value)}
                       placeholder="Rechercher une ville (ex: Guelmim)..."
                       aria-label="Filtrer la liste des villes"
-                      className="w-full h-8 px-2.5 text-xs bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                      className="w-full h-8 px-2.5 text-xs bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-teal-500"
                     />
                   </div>
                 )}
 
-                <div className="py-1 max-h-64 overflow-y-auto">
+                <div className="py-1 max-h-64 overflow-y-auto space-y-0.5">
                   <button
                     type="button"
                     role="menuitemradio"
@@ -649,10 +649,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       onCityFilterChange('all');
                       setOpenMenu(null);
                     }}
-                    className={`w-full px-3.5 py-2 text-xs flex items-center justify-between text-left transition-colors cursor-pointer ${
+                    className={`w-full px-3 py-2 text-xs rounded-xl flex items-center justify-between text-left transition-colors cursor-pointer ${
                       cityFilter === 'all'
-                        ? 'bg-teal-50/80 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 font-semibold'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 font-medium'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 font-semibold border border-teal-200/60 dark:border-teal-800/60 shadow-2xs'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 font-medium'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -688,10 +688,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                             onCityFilterChange(city);
                             setOpenMenu(null);
                           }}
-                          className={`w-full px-3.5 py-2 text-xs flex items-center justify-between text-left transition-colors cursor-pointer ${
+                          className={`w-full px-3 py-2 text-xs rounded-xl flex items-center justify-between text-left transition-colors cursor-pointer ${
                             selected
-                              ? 'bg-teal-50/80 dark:bg-teal-950/50 text-teal-900 dark:text-teal-200 font-semibold'
-                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 font-medium'
+                              ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 font-semibold border border-teal-200/60 dark:border-teal-800/60 shadow-2xs'
+                              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 font-medium'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -777,17 +777,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 2xl:gap-2">
-            {/* Desktop/Tablet Utilities: Importer, Exporter Dropdown, Refresh */}
+            {/* Desktop/Tablet Utilities: Importer (Icon), Exporter Dropdown (Icon), Refresh (Icon) */}
             <div className="hidden md:flex items-center gap-1.5 2xl:gap-2">
               {onOpenImportModal && (
                 <button
                   type="button"
                   onClick={onOpenImportModal}
                   title="Importer des fournisseurs (CSV / Excel)"
-                  className={`${secondaryBtnBase} px-3 font-semibold`}
+                  aria-label="Importer des fournisseurs (CSV / Excel)"
+                  className="w-9 h-9 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 hover:border-teal-300 dark:hover:border-teal-700 hover:bg-teal-50/60 dark:hover:bg-teal-950/40 shadow-2xs hover:shadow-xs transition-all duration-200 flex items-center justify-center cursor-pointer select-none hover:scale-105 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                 >
-                  <Upload className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-                  <span>Importer</span>
+                  <Upload className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
                 </button>
               )}
 
@@ -798,20 +798,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   onClick={() => toggleMenu('export')}
                   aria-haspopup="menu"
                   aria-expanded={openMenu === 'export'}
-                  title="Exporter les données"
-                  className={`${secondaryBtnBase} px-3 font-semibold ${
+                  title="Exporter les données (CSV / PDF)"
+                  aria-label="Exporter les données (CSV / PDF)"
+                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-200 cursor-pointer select-none active:scale-95 group focus:outline-none focus:ring-2 focus:ring-teal-500/20 ${
                     openMenu === 'export'
-                      ? 'border-teal-300 dark:border-teal-700 bg-slate-50 dark:bg-slate-800'
-                      : ''
+                      ? 'border-teal-400 dark:border-teal-600 bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 shadow-xs ring-2 ring-teal-500/20'
+                      : 'border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:border-teal-300 dark:hover:border-teal-700 hover:bg-teal-50/60 dark:hover:bg-teal-950/40 shadow-2xs hover:shadow-xs hover:scale-105'
                   }`}
                 >
-                  <Download className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                  <span>Exporter</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 opacity-60 transition-transform duration-150 ${
-                      openMenu === 'export' ? 'rotate-180' : ''
-                    }`}
-                  />
+                  <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5 text-slate-500 dark:text-slate-400 group-hover:text-teal-600 dark:group-hover:text-teal-400" />
                 </button>
 
                 {openMenu === 'export' && (
@@ -819,7 +814,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     role="menu"
                     aria-label="Options d'exportation"
                     onKeyDown={handleMenuKeyDown}
-                    className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200/90 dark:border-slate-700/90 py-1.5 z-50"
+                    className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-750 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
                   >
                     <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
                       <span>Exporter</span>
@@ -828,13 +823,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       </span>
                     </div>
 
-                    <div className="py-1">
+                    <div className="py-1 space-y-0.5">
                       <button
                         type="button"
                         role="menuitem"
                         disabled={exportCount === 0 || exporting}
                         onClick={triggerExportCSV}
-                        className="w-full px-3.5 py-2.5 text-left flex items-start gap-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/80 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                        className="w-full px-3 py-2 text-left rounded-xl flex items-start gap-2.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
                       >
                         <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
                         <div>
@@ -853,7 +848,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                           role="menuitem"
                           disabled={exportCount === 0 || exporting}
                           onClick={triggerExportPDF}
-                          className="w-full px-3.5 py-2.5 text-left flex items-start gap-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/80 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                          className="w-full px-3 py-2 text-left rounded-xl flex items-start gap-2.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
                         >
                           <FileText className="w-4 h-4 text-rose-500 dark:text-rose-400 mt-0.5 shrink-0" />
                           <div>
