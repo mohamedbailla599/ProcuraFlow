@@ -14,7 +14,7 @@ export async function getReceptionById(receptionId: number): Promise<ReceptionRe
       { timeout: env.REQUEST_TIMEOUT }
     );
     return response.data;
-  } catch (error: any) {
+  } catch (error: unknown) {
     handleClientError(error, 'Réceptions', receptionId);
   }
 }
@@ -53,19 +53,20 @@ export async function verifierReception(
 }
 
 
-function handleClientError(error: any, serviceName: string, resourceId: number): never {
-  if (error?.response) {
+function handleClientError(error: unknown, serviceName: string, resourceId: number): never {
+  if (axios.isAxiosError(error) && error.response) {
     if (error.response.status === 404) {
       throw ApiError.badRequest(
         `La réception avec l'ID ${resourceId} n'existe pas dans le service ${serviceName}`
       );
     }
+    const data = error.response.data as { message?: string } | undefined;
     throw ApiError.badRequest(
-      `Erreur du service ${serviceName} : ${error.response.status} - ${error.response.data?.message || 'Erreur inconnue'}`
+      `Erreur du service ${serviceName} : ${error.response.status} - ${data?.message || 'Erreur inconnue'}`
     );
   }
 
-  if (error?.request) {
+  if (axios.isAxiosError(error) && error.request) {
     throw ApiError.serviceUnavailable(serviceName);
   }
 

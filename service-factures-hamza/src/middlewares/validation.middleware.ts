@@ -25,7 +25,7 @@ export function validate(schema: ZodSchema, source: ValidationSource = 'body'): 
     }
 
     // Remplacer les données par les données validées/transformées
-    (req as any)[source] = result.data;
+    (req as unknown as Record<ValidationSource, unknown>)[source] = result.data;
     next();
   };
 }

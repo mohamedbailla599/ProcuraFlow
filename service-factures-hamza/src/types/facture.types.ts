@@ -47,7 +47,7 @@ export interface CommandeResponse {
   statut?: string;
   status?: string;
   montant_total?: number;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface ReceptionResponse {
@@ -60,10 +60,10 @@ export interface ReceptionResponse {
   statut?: string;
   status?: string;
   remarques?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   message?: string;
   data?: T;

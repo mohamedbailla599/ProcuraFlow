@@ -13,7 +13,7 @@ export async function getCommandeById(commandeId: number): Promise<CommandeRespo
       { timeout: env.REQUEST_TIMEOUT }
     );
     return response.data;
-  } catch (error: any) {
+  } catch (error: unknown) {
     handleClientError(error, 'Commandes', commandeId);
   }
 }
@@ -37,19 +37,20 @@ export async function verifierCommande(commandeId: number): Promise<CommandeResp
 /**
  * Gestion centralisée des erreurs du client HTTP.
  */
-function handleClientError(error: any, serviceName: string, resourceId: number): never {
-  if (error?.response) {
+function handleClientError(error: unknown, serviceName: string, resourceId: number): never {
+  if (axios.isAxiosError(error) && error.response) {
     if (error.response.status === 404) {
       throw ApiError.badRequest(
         `La commande avec l'ID ${resourceId} n'existe pas dans le service ${serviceName}`
       );
     }
+    const data = error.response.data as { message?: string } | undefined;
     throw ApiError.badRequest(
-      `Erreur du service ${serviceName} : ${error.response.status} - ${error.response.data?.message || 'Erreur inconnue'}`
+      `Erreur du service ${serviceName} : ${error.response.status} - ${data?.message || 'Erreur inconnue'}`
     );
   }
 
-  if (error?.request) {
+  if (axios.isAxiosError(error) && error.request) {
     throw ApiError.serviceUnavailable(serviceName);
   }
 
