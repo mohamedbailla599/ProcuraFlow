@@ -1,8 +1,8 @@
 export class ApiError extends Error {
   statusCode: number;
-  details: any;
+  details: unknown;
 
-  constructor(statusCode: number, message: string, details: any = null) {
+  constructor(statusCode: number, message: string, details: unknown = null) {
     super(message);
     this.name = 'ApiError';
     this.statusCode = statusCode;
@@ -11,7 +11,7 @@ export class ApiError extends Error {
     Error.captureStackTrace(this, this.constructor);
   }
 
-  static badRequest(message: string, details: any = null): ApiError {
+  static badRequest(message: string, details: unknown = null): ApiError {
     return new ApiError(400, message, details);
   }
 

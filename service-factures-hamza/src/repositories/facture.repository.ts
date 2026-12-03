@@ -110,7 +110,10 @@ export async function generateNumeroFacture(): Promise<string> {
     const result = await db.execute<{ seq: string | number }>(
       sql`SELECT nextval('schema_factures.facture_numero_seq') AS seq`
     );
-    const rows = (result as any).rows || result;
+    const rows =
+      'rows' in result
+        ? (result.rows as Array<{ seq: string | number }>)
+        : (result as unknown as Array<{ seq: string | number }>);
     const seq = rows[0]?.seq ?? 1;
     const year = new Date().getFullYear();
     return `FAC-${year}-${String(seq).padStart(5, '0')}`;
@@ -146,7 +149,7 @@ export async function update(
   id: number,
   updates: UpdateFactureEntity
 ): Promise<Facture | null> {
-  const toSet: Record<string, any> = {};
+  const toSet: Record<string, unknown> = {};
   const montant = updates.montant_facture ?? updates.montant_total;
 
   if (montant !== undefined) {

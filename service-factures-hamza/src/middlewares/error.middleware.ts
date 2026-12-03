@@ -2,15 +2,24 @@ import { Request, Response, NextFunction, ErrorRequestHandler } from 'express';
 import ApiError from '../utils/ApiError';
 
 export const errorMiddleware: ErrorRequestHandler = (
-  err: any,
+  err: unknown,
   req: Request,
   res: Response,
   _next: NextFunction
 ): void => {
+  const errorObj = err as {
+    message?: string;
+    stack?: string;
+    statusCode?: number;
+    type?: string;
+    code?: string;
+    details?: unknown;
+  };
+
   if (process.env.NODE_ENV !== 'test') {
-    console.error(`❌ [${req.method} ${req.originalUrl}]`, err?.message || err);
-    if (err?.statusCode >= 500 || !err?.statusCode) {
-      console.error(err?.stack);
+    console.error(`❌ [${req.method} ${req.originalUrl}]`, errorObj?.message || err);
+    if ((errorObj?.statusCode ?? 500) >= 500) {
+      console.error(errorObj?.stack);
     }
   }
 
@@ -19,13 +28,13 @@ export const errorMiddleware: ErrorRequestHandler = (
     res.status(err.statusCode).json({
       success: false,
       message: err.message,
-      ...(err.details && { errors: err.details }),
+      ...(err.details !== undefined && err.details !== null ? { errors: err.details } : {}),
     });
     return;
   }
 
   // Erreur de syntaxe JSON (body mal formé)
-  if (err?.type === 'entity.parse.failed') {
+  if (errorObj?.type === 'entity.parse.failed') {
     res.status(400).json({
       success: false,
       message: 'Le corps de la requête contient du JSON invalide',
@@ -34,7 +43,7 @@ export const errorMiddleware: ErrorRequestHandler = (
   }
 
   // Erreur PostgreSQL : violation de contrainte unique
-  if (err?.code === '23505') {
+  if (errorObj?.code === '23505') {
     res.status(409).json({
       success: false,
       message: 'Un enregistrement avec ces données existe déjà',
